@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Ruang — Manajemen event</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="#overview" aria-label="Ruang beranda"><span
+                    class="brand-mark">r.</span><span>ruang<span class="brand-dot">.</span></span></a>
+            <div class="workspace-label">WORKSPACE</div>
+            <button class="workspace-picker"><span class="workspace-avatar">S</span><span
+                    class="workspace-copy"><b>Studio Selatan</b><small>Organizer workspace</small></span><span
+                    class="chevron">⌄</span></button>
+            <div class="nav-label">MENU UTAMA</div>
+            <nav class="main-nav" aria-label="Navigasi utama">
+                <a class="nav-item active" href="#overview" data-view="overview"><span
+                        class="nav-icon">◫</span>Overview</a>
+                <a class="nav-item" href="#events" data-view="events"><span class="nav-icon">▦</span>Event<span
+                        class="nav-count" id="event-nav-count">4</span></a>
+                <a class="nav-item" href="#orders" data-view="orders"><span class="nav-icon">▤</span>Pesanan</a>
+                <a class="nav-item" href="#checkin" data-view="checkin"><span class="nav-icon">⊞</span>Check-in</a>
+                <a class="nav-item" href="#customers" data-view="customers"><span class="nav-icon">♙</span>Pelanggan</a>
+                <div class="nav-label nav-label-gap">PENGELOLAAN</div>
+                <a class="nav-item" href="#promos" data-view="promos"><span class="nav-icon">◇</span>Promo & diskon</a>
+                <a class="nav-item" href="#reports" data-view="reports"><span class="nav-icon">▥</span>Laporan</a>
+                <a class="nav-item" href="#settings" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">✳</div><b>Butuh bantuan?</b>
+                    <p>Tim kami siap membantu persiapan eventmu.</p><a href="mailto:halo@ruang.app">Hubungi tim
+                        <span>↗</span></a>
+                </div><button class="profile">
+                    <div class="profile-avatar">NA</div>
+                    <div class="profile-copy"><b>Nadia Ayu</b><small>Admin workspace</small></div><span
+                        class="chevron">···</span>
+                </button>
+            </div>
+        </aside>
+        <main class="main-area">
+            <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Buka menu">☰</button>
+                <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><b
+                        id="breadcrumb-current">Overview</b></div>
+                <div class="topbar-actions"><button class="date-chip" id="today-date">◷ &nbsp;Hari ini
+                        <span>⌄</span></button><button class="icon-button" aria-label="Cari">⌕</button><button
+                        class="icon-button notification" aria-label="Notifikasi">♧<i></i></button>
+                    <div class="top-avatar">NA</div>
+                </div>
+            </header>
+            <section class="page-content" id="view-overview">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="live-dot"></span> SABTU, 14 JUNI 2025</div>
+                        <h1>Selamat pagi, Nadia <span class="wave">✳</span></h1>
+                        <p>Ini ringkasan aktivitas eventmu hari ini.</p>
+                    </div><button class="primary-button" id="create-event"><span>＋</span> Buat event</button>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Total pendapatan</span><span class="stat-icon mint">↗</span></div>
+                        <div class="stat-value" id="stat-revenue">Rp 48.250.000</div>
+                        <div class="stat-foot"><span class="trend-up">↗ 12,8%</span><span>vs. bulan lalu</span><svg
+                                class="spark" viewBox="0 0 100 32" aria-hidden="true">
+                                <path d="M1 25 C10 24 10 14 20 18 S30 24 39 14 S48 20 56 11 S67 15 76 7 S90 13 99 3" />
+                            </svg></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Tiket terjual</span><span class="stat-icon peach">♧</span></div>
+                        <div class="stat-value" id="stat-tickets">1.284</div>
+                        <div class="stat-foot"><span class="trend-up">↗ 8,4%</span><span>vs. bulan lalu</span><svg
+                                class="spark spark-orange" viewBox="0 0 100 32" aria-hidden="true">
+                                <path d="M1 24 C12 22 12 15 20 20 S29 12 39 17 S50 10 59 15 S71 6 78 12 S91 4 99 5" />
+                            </svg></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Event aktif</span><span class="stat-icon lilac">✳</span></div>
+                        <div class="stat-value" id="stat-events">4</div>
+                        <div class="stat-foot"><span class="neutral-text">2 akan datang</span><span>bulan ini</span>
+                            <div class="mini-pills"><i></i><i></i><i></i><i></i></div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Total pengunjung</span><span class="stat-icon sky">♙</span></div>
+                        <div class="stat-value">986</div>
+                        <div class="stat-foot"><span class="trend-up">↗ 6,2%</span><span>check-in hari ini</span>
+                            <div class="avatar-stack"><i>R</i><i>A</i><i>D</i><small>+983</small></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="content-grid">
+                    <section class="panel events-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Event kamu</h2>
+                                <p>Pantau dan kelola semua eventmu.</p>
+                            </div><button class="text-button" id="see-events">Lihat semua <span>→</span></button>
+                        </div>
+                        <div class="event-list" id="event-list"></div>
+                    </section>
+                    <section class="panel sales-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Ringkasan penjualan</h2>
+                                <p>Performa tiket selama periode ini.</p>
+                            </div><button class="select-chip" id="sales-period">7 hari terakhir⌄</button>
+                        </div>
+                        <div class="sales-total"><b id="sales-total">Rp 12.840.000</b><span class="trend-up">↗
+                                18,6%</span></div>
+                        <div class="chart-legend"><span><i class="legend-dot"></i>Penjualan tiket</span><small>dibanding
+                                minggu lalu</small></div>
+                        <div class="chart-wrap">
+                            <div class="chart-y"><span>8 jt</span><span>6 jt</span><span>4 jt</span><span>2
+                                    jt</span><span>0</span></div>
+                            <div class="chart">
+                                <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg
+                                    viewBox="0 0 560 170" preserveAspectRatio="none" aria-label="Grafik penjualan">
+                                    <defs>
+                                        <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                                            <stop offset="0" stop-color="#405e48" stop-opacity=".17" />
+                                            <stop offset="1" stop-color="#405e48" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="chart-area"
+                                        d="M0 137 C25 130 28 90 65 105 S100 130 130 90 S175 105 198 75 S238 83 265 88 S307 118 330 66 S370 78 397 53 S434 77 462 40 S505 47 530 24 S550 31 560 11 L560 170 L0 170Z" />
+                                    <path class="chart-line"
+                                        d="M0 137 C25 130 28 90 65 105 S100 130 130 90 S175 105 198 75 S238 83 265 88 S307 118 330 66 S370 78 397 53 S434 77 462 40 S505 47 530 24 S550 31 560 11" />
+                                    <circle cx="462" cy="40" r="4" />
+                                </svg>
+                                <div class="chart-x"><span>08 Jun</span><span>09 Jun</span><span>10 Jun</span><span>11
+                                        Jun</span><span>12 Jun</span><span>13 Jun</span><span>14 Jun</span></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="panel orders-panel">
+                    <div class="panel-heading orders-heading">
+                        <div>
+                            <h2>Pesanan terbaru</h2>
+                            <p>Pantau transaksi dan status tiket masuk.</p>
+                        </div>
+                        <div class="table-actions"><label class="search-box"><span>⌕</span><input id="order-search"
+                                    placeholder="Cari pesanan..." /></label><button class="filter-button"
+                                id="order-filter">☷ &nbsp;Filter</button><button class="text-button"
+                                id="all-orders">Lihat semua <span>→</span></button></div>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PELANGGAN</th>
+                                    <th>EVENT</th>
+                                    <th>TANGGAL PESAN</th>
+                                    <th>JUMLAH TIKET</th>
+                                    <th>TOTAL</th>
+                                    <th>STATUS</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer"><span id="table-count">Menampilkan 5 dari 128 pesanan</span>
+                        <div class="pagination"><button disabled>←</button><button
+                                class="page-active">1</button><button>2</button><button>3</button><span>...</span><button>26</button><button>→</button>
+                        </div>
+                    </div>
+                </section>
+                <footer class="footer"><span>© 2025 Ruang. Dibuat untuk event yang berarti.</span><span><a
+                            href="#help">Pusat bantuan</a><a href="#privacy">Privasi</a><span>v1.0.4</span></span>
+                </footer>
+            </section>
+            <section class="page-content secondary-view hidden" id="view-secondary">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="live-dot"></span> RUANG KERJA ORGANIZER</div>
+                        <h1 id="secondary-title">Event</h1>
+                        <p id="secondary-description">Kelola semua kebutuhan operasional event kamu.</p>
+                    </div><button class="primary-button" id="secondary-action">＋ Buat event</button>
+                </div>
+                <div class="secondary-card">
+                    <div class="secondary-symbol">✳</div>
+                    <h2 id="secondary-card-title">Semua event dalam satu tempat</h2>
+                    <p id="secondary-card-copy">Pantau penjualan tiket, reservasi, dan kesiapan eventmu.</p><button
+                        class="secondary-inline" id="secondary-go">Lihat event aktif →</button>
+                </div>
+                <footer class="footer"><span>© 2025 Ruang. Dibuat untuk event yang berarti.</span><span><a
+                            href="#help">Pusat bantuan</a><a href="#privacy">Privasi</a><span>v1.0.4</span></span>
+                </footer>
+            </section>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="event-dialog">
+        <form method="dialog" id="event-form">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">WORKSPACE · STUDIO SELATAN</div>
+                    <h2>Buat event baru</h2>
+                </div><button class="close-button" value="cancel" aria-label="Tutup">×</button>
+            </div><label class="form-field">Nama event<input required id="event-name"
+                    placeholder="Contoh: Senja di Selatan Vol. 2" /></label>
+            <div class="form-row"><label class="form-field">Kategori<select id="event-category">
+                        <option>Musik</option>
+                        <option>Market</option>
+                        <option>Workshop</option>
+                    </select></label><label class="form-field">Tanggal<input required id="event-date"
+                        type="date" /></label></div><label class="form-field">Lokasi<input required id="event-location"
+                    placeholder="Nama tempat, kota" /></label><label class="form-field">Harga tiket mulai dari<input
+                    required id="event-price" type="number" min="0" placeholder="150000" /></label><button
+                class="primary-button submit-button" type="submit">Buat event <span>→</span></button>
+        </form>
+    </dialog>
+    <dialog id="ticket-dialog">
+        <form method="dialog" id="ticket-form">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">RESERVASI · TIKET</div>
+                    <h2>Buat reservasi</h2>
+                </div><button class="close-button" value="cancel" aria-label="Tutup">×</button>
+            </div><label class="form-field">Nama pelanggan<input required id="ticket-customer"
+                    placeholder="Nama lengkap" /></label><label class="form-field">Email<input required
+                    id="ticket-email" type="email" placeholder="nama@email.com" /></label><label
+                class="form-field">Pilih event<select id="ticket-event"></select></label>
+            <div class="form-row"><label class="form-field">Kategori tiket<select id="ticket-tier">
+                        <option value="Presale 1|125000">Presale 1 — Rp 125.000</option>
+                        <option value="Regular|175000">Regular — Rp 175.000</option>
+                        <option value="VIP|350000">VIP — Rp 350.000</option>
+                    </select></label><label class="form-field">Jumlah<input required id="ticket-qty" type="number"
+                        min="1" max="10" value="1" /></label></div><button class="primary-button submit-button"
+                type="submit">Buat e-ticket <span>→</span></button>
+        </form>
+    </dialog>
+    <dialog id="checkin-dialog">
+        <form method="dialog" id="checkin-form">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">AKSES EVENT · CHECK-IN</div>
+                    <h2>Check-in pengunjung</h2>
+                </div><button class="close-button" value="cancel" aria-label="Tutup">×</button>
+            </div>
+            <p class="modal-copy">Masukkan kode tiket pengunjung untuk memvalidasi akses masuk.</p><label
+                class="form-field">Kode e-ticket<input required id="checkin-code"
+                    placeholder="Contoh: RG-9A2F7C" /></label>
+            <div class="checkin-result hidden" id="checkin-result"></div><button class="primary-button submit-button"
+                type="submit">Validasi tiket <span>→</span></button>
+        </form>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+
+</html>
