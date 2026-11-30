@@ -13,6 +13,19 @@ const initialEvents = [
         style: 'music'
     },
     {
+        id: 'GHU-576',
+        name: 'Firasat',
+        category: 'Musik',
+        date: '2026-12-05',
+        location: 'Jakarta International Stadium',
+        price: 125000,
+        sold: 342,
+        capacity: 500,
+        status: 'Penjualan aktif',
+        icon: '♫',
+        style: 'music'
+    },
+    {
         id: 'EV-002',
         name: 'Pasar Sore: Local Finds',
         category: 'Market',
