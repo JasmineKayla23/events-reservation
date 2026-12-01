@@ -1,0 +1,58 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.hero {
+  background: #2d4fff;
+  color: #fff;
+  padding: 48px 24px 52px;
+}
+
+.hero-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 14em;
+}
+
+.hero p {
+  margin-top: 18px;
+  max-width: 34em;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 25px;
+  background: #ffd54a;
+  color: #1a1a1a;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: #ffc928;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
