@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panggung - Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      color: #1b1b3a;
+    }
+
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e6e8f0;
+    }
+
+    .navbar__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar__brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1b1b3a;
+      text-decoration: none;
+    }
+
+    .navbar__menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .navbar__link {
+      display: inline-block;
+      padding: 17px 0 14px;
+      font-size: 16px;
+      color: #1b1b3a;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    .navbar__link:hover { color: #2d4eff; }
+
+    .navbar__link--active {
+      font-weight: 500;
+      border-bottom-color: #2d4eff;
+    }
+
+    .navbar__button {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #2d4eff;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .navbar__button:hover { background: #1f3ae0; }
+
+    .navbar a:focus-visible {
+      outline: 3px solid #ffd84d;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .navbar__menu { gap: 12px; }
+      .navbar__link, .navbar__button { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <nav class="navbar__inner" aria-label="Navigasi utama">
+      <a href="/" class="navbar__brand">Panggung</a>
+
+      <ul class="navbar__menu">
+        <li><a href="/" class="navbar__link navbar__link--active" aria-current="page">Beranda</a></li>
+        <li><a href="/tiket-saya" class="navbar__link">Tiket saya</a></li>
+        <li><a href="/admin" class="navbar__link">Admin</a></li>
+        <li><a href="/masuk" class="navbar__button">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+</body>
+</html>
