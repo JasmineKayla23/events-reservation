@@ -1,0 +1,280 @@
+/* ========== Reset & variabel ========== */
+:root {
+    --biru: #2d4eff;
+    --biru-gelap: #1f3ae0;
+    --navy: #1b1b3a;
+    --abu-teks: #5b5d78;
+    --abu-garis: #e3e5ee;
+    --latar: #f4f5fb;
+    --putih: #ffffff;
+    --hijau: #12915a;
+    --biru-muda: #dfe4ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    background: var(--latar);
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ========== Tombol ========== */
+.btn {
+    display: inline-block;
+    padding: 14px 22px;
+    background: var(--biru);
+    color: var(--putih);
+    font: 700 16px "Plus Jakarta Sans", Arial, sans-serif;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--biru-gelap);
+}
+
+.btn--small {
+    padding: 10px 16px;
+    font-weight: 500;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ffd84d;
+    outline-offset: 2px;
+}
+
+/* ========== Navbar ========== */
+.navbar {
+    background: var(--putih);
+    border-bottom: 1px solid var(--abu-garis);
+}
+
+.navbar__inner {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar__brand {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar__link {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.navbar__link:hover {
+    color: var(--biru);
+}
+
+/* ========== Layout halaman detail ========== */
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 48px;
+    align-items: start;
+    padding-top: 48px;
+    padding-bottom: 64px;
+}
+
+/* ========== Info event ========== */
+.badge {
+    display: inline-block;
+    padding: 3px 13px;
+    background: var(--biru-muda);
+    color: var(--biru-gelap);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 999px;
+}
+
+.event-info__title {
+    margin: 14px 0 18px;
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.event-info__meta {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--abu-teks);
+}
+
+.event-info__desc {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* ========== Kartu tiket ========== */
+.ticket-card {
+    background: var(--putih);
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    padding: 26px 24px;
+}
+
+.ticket-card__title {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* ----- Hitung mundur ----- */
+.countdown {
+    background: var(--navy);
+    color: var(--putih);
+    border-radius: 12px;
+    padding: 16px 18px 18px;
+}
+
+.countdown__label {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.countdown__timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.countdown__box {
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 72px;
+    background: var(--putih);
+    color: var(--navy);
+    font-size: 40px;
+    font-weight: 800;
+    border-radius: 10px;
+}
+
+.countdown__sep {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* ----- Daftar tiket ----- */
+.ticket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--abu-garis);
+}
+
+.ticket-item__name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ticket-item__stock {
+    font-size: 15px;
+    color: var(--abu-teks);
+}
+
+.ticket-item__right {
+    text-align: right;
+}
+
+.ticket-item__price {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ticket-item__status {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--abu-teks);
+}
+
+.ticket-item__status--open {
+    color: var(--hijau);
+}
+
+/* ----- Footer kartu ----- */
+.ticket-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.ticket-card__qty {
+    font-size: 15px;
+    color: var(--abu-teks);
+}
+
+.ticket-card__total {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* ========== Responsif ========== */
+@media (max-width: 900px) {
+    .detail {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .event-info__title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 520px) {
+    .navbar__menu {
+        gap: 14px;
+    }
+
+    .navbar__link {
+        font-size: 14px;
+    }
+
+    .countdown__box {
+        width: 64px;
+        height: 60px;
+        font-size: 32px;
+    }
+
+    .ticket-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+}
