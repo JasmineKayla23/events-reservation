@@ -11,10 +11,10 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@800&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="global.css" />
   </head>
   <body>
+    <div class="navbar-html"></div>
     <header class="hero">
       <div class="hero-inner">
         <h1>Tiket konser indie, pasar thrift, dan workshop kreatif.</h1>
@@ -22,8 +22,26 @@
           Pilih kategori tiket, amankan tempat saat war dibuka, lalu check-in
           dengan kode e-ticket.
         </p>
-        <a class="btn" href="#event">Lihat event</a>
+        <a class="btn-event" href="#event">Lihat event</a>
       </div>
     </header>
+    <footer class="Footer">
+        <div class="Footer-container">
+        <p class="Footer-kiri">&copy; 2026 Panggung. Tugas akhir semester</p>
+        <p class="Footer-kanan">Data tersimpan di browser Anda (localStorage).</p>
+        </div>
+    </footer>
   </body>
+  <script>
+    // get navbar tag , so i can render navbar in this file
+    const navbarHtml = document.querySelector(".navbar-html");
+    fetch("navbar.html")
+      .then((response) => response.text())
+      .then((html) => {
+        navbarHtml.innerHTML = html;
+      })
+      .catch((error) => {
+        console.error("Error loading navbar:", error);
+      });
+  </script>
 </html>

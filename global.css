@@ -1,10 +1,12 @@
 /* all styles applied here */
 
+/* root itu biar buat variable di css , biar style reuseable */
 :root {
   --bg: #f4f5fb;
   --ink: #1a1f44;
   --muted: #5a5f85;
   --line: #1a1f44;
+  --blue: #2347f5;
   --card: #ffffff;
   --badge-blue-bg: #dfe6ff;
   --badge-blue-text: #2d4fff;
@@ -89,15 +91,21 @@ body {
   outline-offset: 2px;
 }
 
-
 body {
   font-family: "Inter", system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
 }
 
+.card-container {
+  max-width: 100vw;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+}
+
 .page {
-  max-width: 680px;
+  width: 980px;
   padding: 40px 32px;
 }
 
@@ -232,25 +240,239 @@ body {
 }
 
 .Footer {
-    background-color: #1b1f3b;
-    color: #ffff;
-    padding: 40px 0 ;
+  background-color: #1b1f3b;
+  color: #ffff;
+  padding: 40px 0;
 }
 
 .Footer-container {
-    max-width: 1060px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-.Footer p{
-    margin: 0;
-    font-size: 15px;
+.Footer p {
+  margin: 0;
+  font-size: 15px;
 }
+
+/* lanjut dari sini */
+/* Jasmine */
+
+/* Code here */
+/* Jasmine */
+
+/* Bila */
+/* Code  */
+/* BIla */
+
+/* Kemal */
+
+header {
+  font-family: "Inter", system-ui, sans-serif;
+  margin-top: 0;
+}
+
+.hero {
+  background: #2d4fff;
+  color: #fff;
+  padding: 48px 24px 52px;
+}
+
+.hero-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 14em;
+}
+
+.hero p {
+  margin-top: 18px;
+  max-width: 34em;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.btn-event {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 25px;
+  background: #ffd54a;
+  color: #1a1a1a;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: #ffc928;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Kemal */
+
+/* Racka */
+
+/* code here */
+.events h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* ===== Baris tombol filter ===== */
+.filter {
+  display: flex;
+  flex-wrap: wrap; /* turun ke baris baru di layar kecil */
+  gap: 5px;
+}
+
+.filter-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 1rem 0;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px; /* bentuk pill */
+  padding: 6px 0.5rem;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.filter-btn:hover {
+  background: #e9ecff;
+}
+
+.filter-btn.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid #9fb0ff;
+  outline-offset: 2px;
+}
+
+/* ===== Card ===== */
+.card {
+  position: relative;
+  overflow: hidden; /* memotong lingkaran notch jadi setengah */
+  display: flex;
+  flex-direction: column;
+  max-width: 312px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+}
+
+/* Badge "Konser" */
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  background: #e1e7ff;
+  color: #3446c9;
+}
+
+/* Judul & info */
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Garis putus-putus + lekukan tiket */
+.ticket-line {
+  position: relative;
+  margin: 20px -22px 16px;
+  border-top: 2px dashed var(--line);
+}
+.ticket-line::before,
+.ticket-line::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg); /* harus sama dengan warna background halaman */
+  border: 1.5px solid var(--line);
+}
+.ticket-line::before {
+  left: -9px;
+}
+.ticket-line::after {
+  right: -9px;
+}
+
+/* Footer: harga + tombol */
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.price strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btn {
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 2px 14px;
+  border-radius: 18px;
+  transition: background 0.15s;
+}
+.btn:hover {
+  background: #1a38cc;
+}
+.btn:focus-visible {
+  outline: 3px solid #9fb0ff;
+  outline-offset: 2px;
+}
+/* Racka */
 
 @media (max-width: 480px) {
   .page {
@@ -263,7 +485,6 @@ body {
     align-self: flex-end;
   }
 }
-
 
 @media (max-width: 600px) {
   .navbar__menu {
@@ -279,3 +500,5 @@ body {
     font-size: 14px;
   }
 }
+
+/* jangan dari sini */
