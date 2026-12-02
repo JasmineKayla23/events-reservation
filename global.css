@@ -261,10 +261,84 @@ body {
 }
 
 /* lanjut dari sini */
-/* Jasmine */
+/* Jasmine css daftar*/
 
 /* Code here */
-/* Jasmine */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background: #ffffff;
+  color: #1b1f3b;
+}
+.kartu-daftar {
+  width: 100%;
+  max-width: 500px;
+  background: #f4f5fb;
+  border: 1.5px solid #1b1f3b;
+  border-radius: 16px;
+  padding: 28px 30px;
+}
+
+.kartu-daftar h1 {
+  margin: 0 0 6px;
+  font-size: 40px;
+  font-weight: 800;
+}
+.subjudul {
+  margin: 0 0 18px;
+  color: #5b6080;
+  font-size: 17px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 17px;
+}
+input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  margin-bottom: 20px;
+  border: 1.5px solid #dcdff0;
+  border-radius: 8px;
+  font: #1b1f3b;
+}
+input:focus {
+  outline: none;
+  border-color: #2f4bff;
+}
+button {
+  background: #2f4bff;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+}
+.button:hover {
+  background: #2339d6;
+}
+.info-masuk {
+  margin: 18px 0 0;
+  color: #5b6080;
+  font-size: 17px;
+}
+.info-masuk a {
+  color: #2f4bff;
+}
+/* Jasmine css daftar*/
 
 /* Bila */
 /* Code  */
