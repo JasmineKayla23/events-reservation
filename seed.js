@@ -1,3 +1,4 @@
+// helper untuk menyiapkan data awal
 const initialEvents = [
     {
         id: 'EV-001',

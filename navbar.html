@@ -1,3 +1,11 @@
+<!--
+Dokumentasi: Navigasi utama Panggung.
+- Header memuat tautan brand Panggung dan menu Beranda, Tiket saya, Admin, serta Masuk.
+- Elemen nav memiliki label aksesibilitas "Navigasi utama".
+- Beranda ditandai sebagai halaman aktif melalui class navbar__link--active dan aria-current="page".
+- Tampilan menggunakan global.css dan font Plus Jakarta Sans dari Google Fonts.
+- File ini dimuat ke halaman utama oleh header.html; target tautan menggunakan path absolut.
+-->
 <!doctype html>
 <html lang="id">
   <head>
@@ -26,7 +34,7 @@
           </li>
           <li><a href="/myticket.html" class="navbar__link">Tiket saya</a></li>
           <li><a href="/admin" class="navbar__link">Admin</a></li>
-          <li><a href="/masuk" class="navbar__button">Masuk</a></li>
+          <li><a href="/login.html" class="navbar__button">Masuk</a></li>
         </ul>
       </nav>
     </header>
