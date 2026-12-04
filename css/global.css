@@ -226,6 +226,10 @@ body {
   border-top: 1px dashed #b9bdd6;
 }
 
+.Footer {
+  
+}
+
 /* ---------- Footer ---------- */
 .ticket-footer {
   display: flex;
@@ -719,6 +723,12 @@ body {
   }
 }
 /* Racka */
+/* make navbar sticky on top */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
 @media (max-width: 480px) {
   .page {

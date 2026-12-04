@@ -13,31 +13,5 @@
       <div class="footer"></div>
     </main>
   </body>
-  <script>
-    const home = document.querySelector(".beranda-container");
-    fetch("header.html")
-      .then((response) => response.text())
-      .then((res) => {
-        home.innerHTML = res;
-      })
-      .catch((error) => console.log("gagal memuat header", error));
-
-    const navbar = document.querySelector(".navbar");
-    fetch("navbar.html")
-      .then((response) => response.text())
-      .then((res) => (navbar.innerHTML = res))
-      .catch((error) => console.log("gagal memuat navbar", error));
-
-    const footer = document.querySelector(".footer");
-    fetch("footer.html")
-      .then((response) => response.text())
-      .then((val) => (footer.innerHTML = val))
-      .catch((error) => console.log("gagal memuat footer", error));
-
-    const cards = document.querySelector(".card-section");
-    fetch("card.html")
-      .then((response) => response.text())
-      .then((response) => (cards.innerHTML = response))
-      .catch((error) => console.log("gagal memuat footer", error));
-  </script>
+  <script src="/js/layout.js"></script>
 </html>
