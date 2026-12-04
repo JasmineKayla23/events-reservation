@@ -19,9 +19,6 @@ Dokumentasi: Halaman utama Panggung.
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
- <div class="page-shell">
-   <main id="main-content">
-    <div class="navbar-html"></div>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
@@ -43,28 +40,8 @@ Dokumentasi: Halaman utama Panggung.
         <button class="filter-chip" type="button">Pop-up market</button>
         <button class="filter-chip" type="button">Workshop</button>
       </div>
-     <div class="cards"></div>
     </section>
-    <div class="footer-html">
-    </div>
-  </main>
- </div>
 <script>
-  const navbarHtml = document.querySelector(".navbar-html");
-  fetch("navbar.html")
-    .then((response) => { if (!response.ok) throw new Error("Navbar tidak dapat dimuat."); return response.text(); })
-    .then((html) => { navbarHtml.innerHTML = html; })
-    .catch((error) => console.error("Error loading navbar:", error));
-    const footer = document.querySelector(".footer-html");
-    fetch("footer.html")
-      .then((response) => { if (!response.ok) throw new Error("Footer tidak dapat dimuat."); return response.text(); })
-      .then((html) => { footer.innerHTML = html; })
-      .catch((error) => console.error("Error loading footer:", error));
-      const cardsContainer = document.querySelector(".cards");
-      fetch("card.html")
-        .then((response) => { if (!response.ok) throw new Error("Card tidak dapat dimuat."); return response.text(); })
-        .then((html) => { cardsContainer.innerHTML = html; })
-        .catch((error) => console.error("Error loading card:", error));
 </script>
 </body>
 </html>
