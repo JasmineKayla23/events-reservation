@@ -24,6 +24,29 @@ body {
   color: #1b1b3a;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 20px;
+}
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+}
+
 .navbar {
   background: #ffffff;
   position: sticky;

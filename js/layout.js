@@ -26,6 +26,7 @@ const initLayout = async () => {
     loadComponent(".card-section", "/card.html"),
     loadComponent(".ticket-container", "/tiket-saya.html"),
     loadComponent(".footer", "/footer.html"),
+    loadComponent(".sidebar-container", "/sidebar.html"),
   ]);
 };
 

@@ -1,0 +1,57 @@
+:root {
+  --navy: #0f172a;
+  --navy-soft: #1e293b;
+  --accent: #f5b301;
+}
+
+.sidebar {
+  background: var(--navy);
+  padding: 34px 22px;
+  color: #fff;
+  width: 100%;
+}
+.sidebar-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8c92c4;
+  font-weight: 600;
+  margin: 0 16px 34px;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #dfe2f7;
+}
+.sidebar a .icon {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.sidebar a.active {
+  background: var(--navy-soft);
+  color: #fff;
+}
+.sidebar a.active::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}

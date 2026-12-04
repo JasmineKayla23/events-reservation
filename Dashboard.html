@@ -1,30 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/css/Dashboard.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event - Panggung Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/event.css">
+  <link rel="stylesheet" href="css/Dashboard.css" class="">
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">Panggung</div>
-        <nav class="menu">
-            <a href="index.html">Beranda</a>
-            <a href="tiket-saya.html">Tiket saya</a>
-            <a href="admin.html">Admin</a>
-            <a href="login.html" class="btn-masuk">Masuk</a>
-        </nav>
-    </header>
-    <div class="layout">
-        <aside class="sidebar">
-            <a href="#" class="aktif">Dashboard</a>
-            <a href="#">Event</a>
-            <a href="#">Kategori Tiket</a>
-            <a href="#">Pesanan</a>
-            <a href="#">Check-in</a>
-        </aside>
-        <main class="konten">
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-logo">P</span>
+      <span class="brand-nama">Panggung</span>
+    </a>
+
+    <nav class="topbar-menu">
+      <a href="index.html">Beranda</a>
+      <a href="tiket-saya.html">Tiket saya</a>
+      <a href="admin.html" class="aktif">Admin</a>
+      <div class="pengguna">
+        <span class="avatar">AD</span>
+        <div class="pengguna-info">
+          <strong>Halo, Admin</strong>
+          <small>Administrator</small>
+        </div>
+      </div>
+      <a href="login.html">Keluar</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <p class="sidebar-judul">Ruang kerja</p>
+      <nav class="sidebar-menu">
+        <a href="/Dashboard.html" class="aktif"><span class="ikon">&#8962;</span>Dashboard</a>
+        <a href="/event.html"><span class="ikon">&#9638;</span>Event</a>
+        <a href="/tiket-kategori.html"><span class="ikon">&#9670;</span>Kategori tiket</a>
+        <a href="/pesanan.html"><span class="ikon">&#9776;</span>Pesanan</a>
+        <a href="/Checkin.html"><span class="ikon">&#10003;</span>Check-in</a>
+      </nav>
+    </aside>
+
+   <main class="konten">
             <h1>Dashboard</h1>
             <section class="statistik">
                 <div class="kartu"><small>Event aktif</small><div class="angka">3</div></div>
@@ -60,6 +80,7 @@
                 </div>
             </section>
         </main>
-    </div>
+  </div>
+
 </body>
 </html>
