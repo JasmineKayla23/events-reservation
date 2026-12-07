@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pesanan – Panggung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/pesanan.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-logo">P</span>
+        Panggung
+      </a>
+      <div class="topnav">
+        <a href="#">Beranda</a>
+        <a href="#">Tiket saya</a>
+        <a href="#" class="active">Admin</a>
+        <span class="divider"></span>
+        <div class="user">
+          <span class="avatar">AD</span>
+          <div>
+            <div class="user-name">Halo, Admin</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+        <a href="#">Keluar</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">RUANG KERJA</div>
+        <nav>
+          <a href="/Dashboard.html"><span class="icon">⌂</span> Dashboard</a>
+          <a href="/event.html"><span class="icon">▧</span> Event</a>
+          <a href="/tiket-kategori.html"><span class="icon">◆</span> Kategori tiket</a>
+          <a href="/pesanan.html" class="active" aria-current="page"
+            ><span class="icon">▤</span> Pesanan</a
+          >
+          <a href="/Checkin.html"><span class="icon">✓</span> Check-in</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">TRANSAKSI</div>
+            <h1>Pesanan</h1>
+            <p class="subtitle">Lihat pesanan dan status pembayaran tiket.</p>
+          </div>
+          <a href="#" class="btn">↓ Unduh laporan</a>
+        </div>
+
+        <section class="stats">
+          <div class="stat">
+            <div class="stat-label">Total pesanan</div>
+            <div class="stat-value">128</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pembayaran berhasil</div>
+            <div class="stat-value">116</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Menunggu pembayaran</div>
+            <div class="stat-value">8</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <span aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                placeholder="Cari pemesan atau nomor pesanan…"
+                aria-label="Cari pemesan atau nomor pesanan"
+              />
+            </label>
+            <div class="toolbar-right">
+              <select class="select" aria-label="Filter status">
+                <option>Semua status</option>
+                <option>Berhasil</option>
+                <option>Menunggu</option>
+                <option>Dibatalkan</option>
+              </select>
+              <button type="button" class="btn">↓ Ekspor</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. pesanan</th>
+                  <th>Pemesan</th>
+                  <th>Event / tiket</th>
+                  <th>Tanggal</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="order-no" data-label="No. pesanan">
+                    PGG-2026-00842
+                  </td>
+                  <td data-label="Pemesan">
+                    <div class="person">
+                      <span class="avatar">NP</span>
+                      <div>
+                        <div class="strong">Nadia Putri</div>
+                        <div class="sub">2 tiket</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Event / tiket" class="event">
+                    <div class="strong">Thrift &amp; Chill Pop-Up Market</div>
+                    <div class="sub">Regular</div>
+                  </td>
+                  <td class="date" data-label="Tanggal">4 Des 2026</td>
+                  <td class="total" data-label="Total">Rp 70.000</td>
+                  <td data-label="Status">
+                    <span class="badge ok">Berhasil</span>
+                  </td>
+                  <td data-label="Aksi">
+                    <a href="#" class="btn btn-sm">Detail</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="order-no" data-label="No. pesanan">
+                    PGG-2026-00841
+                  </td>
+                  <td data-label="Pemesan">
+                    <div class="person">
+                      <span class="avatar">RP</span>
+                      <div>
+                        <div class="strong">Raka Pratama</div>
+                        <div class="sub">1 tiket</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Event / tiket" class="event">
+                    <div class="strong">Thrift &amp; Chill Pop-Up Market</div>
+                    <div class="sub">Fast Pass</div>
+                  </td>
+                  <td class="date" data-label="Tanggal">4 Des 2026</td>
+                  <td class="total" data-label="Total">Rp 75.000</td>
+                  <td data-label="Status">
+                    <span class="badge ok">Berhasil</span>
+                  </td>
+                  <td data-label="Aksi">
+                    <a href="#" class="btn btn-sm">Detail</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="order-no" data-label="No. pesanan">
+                    PGG-2026-00840
+                  </td>
+                  <td data-label="Pemesan">
+                    <div class="person">
+                      <span class="avatar">DA</span>
+                      <div>
+                        <div class="strong">Dita Anjani</div>
+                        <div class="sub">2 tiket</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Event / tiket" class="event">
+                    <div class="strong">Panggung Senja: Live Sessions</div>
+                    <div class="sub">Early Bird</div>
+                  </td>
+                  <td class="date" data-label="Tanggal">3 Des 2026</td>
+                  <td class="total" data-label="Total">Rp 100.000</td>
+                  <td data-label="Status">
+                    <span class="badge wait">Menunggu</span>
+                  </td>
+                  <td data-label="Aksi">
+                    <a href="#" class="btn btn-sm">Detail</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="order-no" data-label="No. pesanan">
+                    PGG-2026-00839
+                  </td>
+                  <td data-label="Pemesan">
+                    <div class="person">
+                      <span class="avatar">BA</span>
+                      <div>
+                        <div class="strong">Bima Akbar</div>
+                        <div class="sub">1 tiket</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Event / tiket" class="event">
+                    <div class="strong">Thrift &amp; Chill Pop-Up Market</div>
+                    <div class="sub">Regular</div>
+                  </td>
+                  <td class="date" data-label="Tanggal">3 Des 2026</td>
+                  <td class="total" data-label="Total">Rp 35.000</td>
+                  <td data-label="Status">
+                    <span class="badge ok">Berhasil</span>
+                  </td>
+                  <td data-label="Aksi">
+                    <a href="#" class="btn btn-sm">Detail</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="order-no" data-label="No. pesanan">
+                    PGG-2026-00838
+                  </td>
+                  <td data-label="Pemesan">
+                    <div class="person">
+                      <span class="avatar">SN</span>
+                      <div>
+                        <div class="strong">Salsa Nabila</div>
+                        <div class="sub">1 tiket</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Event / tiket" class="event">
+                    <div class="strong">Panggung Senja: Live Sessions</div>
+                    <div class="sub">Presale</div>
+                  </td>
+                  <td class="date" data-label="Tanggal">2 Des 2026</td>
+                  <td class="total" data-label="Total">Rp 85.000</td>
+                  <td data-label="Status">
+                    <span class="badge cancel">Dibatalkan</span>
+                  </td>
+                  <td data-label="Aksi">
+                    <a href="#" class="btn btn-sm">Detail</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-foot">
+            <div class="showing">Menampilkan 5 dari 128 pesanan</div>
+            <nav class="pagination" aria-label="Paginasi">
+              <a href="#" class="page" aria-label="Sebelumnya">←</a>
+              <a href="#" class="page current" aria-current="page">1</a>
+              <a href="#" class="page">2</a>
+              <a href="#" class="page">3</a>
+              <a href="#" class="page" aria-label="Berikutnya">→</a>
+            </nav>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

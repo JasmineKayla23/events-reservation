@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kategori tiket - Panggung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tiket-kategori.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-logo">P</span>
+        <span class="brand-name">Panggung</span>
+      </a>
+      <nav class="topnav">
+        <a href="#">Beranda</a>
+        <a href="#">Tiket saya</a>
+        <a href="#" class="active">Admin</a>
+      </nav>
+      <div class="user">
+        <span class="avatar">AD</span>
+        <div class="user-info">
+          <strong>Halo, Admin</strong>
+          <small>Administrator</small>
+        </div>
+        <a href="#" class="logout">Keluar</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <div class="sidebar-container"></div>
+
+      <!-- KONTEN -->
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Kelola tiket</p>
+            <h1>Kategori tiket</h1>
+            <p class="subtitle">Atur harga, kuota, dan ketersediaan tiket.</p>
+          </div>
+          <button class="btn btn-primary">+ Tambah kategori</button>
+        </div>
+
+        <div class="grid">
+          <!-- DAFTAR KATEGORI -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Semua kategori</h2>
+                <p class="muted">7 kategori di 4 event</p>
+              </div>
+              <select aria-label="Filter event">
+                <option>Semua event</option>
+                <option>Thrift &amp; Chill Pop-Up Market</option>
+                <option>Panggung Senja: Live Sessions</option>
+              </select>
+            </div>
+
+            <ul class="categories">
+              <li class="cat">
+                <div class="row">
+                  <span class="name"><i class="dot blue"></i>Regular</span
+                  ><span class="price">Rp 35.000</span>
+                </div>
+                <div class="row muted">
+                  <span>Thrift &amp; Chill Pop-Up Market</span
+                  ><span>180 / 500 tiket</span>
+                </div>
+                <div class="bar"><span style="width: 36%"></span></div>
+              </li>
+              <li class="cat">
+                <div class="row">
+                  <span class="name"><i class="dot gold"></i>Fast Pass</span
+                  ><span class="price">Rp 75.000</span>
+                </div>
+                <div class="row muted">
+                  <span>Thrift &amp; Chill Pop-Up Market</span
+                  ><span>100 / 100 tiket</span>
+                </div>
+                <div class="bar"><span style="width: 100%"></span></div>
+              </li>
+              <li class="cat">
+                <div class="row">
+                  <span class="name"><i class="dot blue"></i>Early Bird</span
+                  ><span class="price">Rp 50.000</span>
+                </div>
+                <div class="row muted">
+                  <span>Panggung Senja: Live Sessions</span
+                  ><span>86 / 120 tiket</span>
+                </div>
+                <div class="bar"><span style="width: 72%"></span></div>
+              </li>
+              <li class="cat">
+                <div class="row">
+                  <span class="name"><i class="dot gold"></i>Presale</span
+                  ><span class="price">Rp 85.000</span>
+                </div>
+                <div class="row muted">
+                  <span>Panggung Senja: Live Sessions</span
+                  ><span>70 / 130 tiket</span>
+                </div>
+                <div class="bar"><span style="width: 54%"></span></div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- RINGKASAN KUOTA -->
+          <aside class="card summary">
+            <h2>Ringkasan kuota</h2>
+            <p class="muted">Gambaran penjualan tiket dari semua event.</p>
+
+            <div class="stat">
+              <span class="label">Total kapasitas</span>
+              <p class="big">1.080 <small>tiket</small></p>
+            </div>
+            <div class="stat">
+              <span class="label">Tiket terjual</span>
+              <p class="big">322 <small>/ 1.080</small></p>
+            </div>
+
+            <div class="bar"><span style="width: 30%"></span></div>
+            <p class="muted note">30% kapasitas telah terjual.</p>
+
+            <button class="btn btn-primary btn-block">+ Tambah kategori</button>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+  <script src="js/layout.js"></script>
+</html>

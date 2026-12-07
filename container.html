@@ -4,14 +4,61 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="css/pop-market.css" />
+    <style>
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100;
+        max-width: none;
+        font-family: "Plus Jakarta Sans", sans-sarif;
+        background: #f3f4fc;
+      }
+
+      .tc-page {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0;
+      }
+
+      .tc-page .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        background: #fff;
+        border-bottom: 1px solid #e4e6f2;
+        box-shadow: 0 2px 12px rgba(20, 24, 51, 0.06);
+      }
+    </style>
   </head>
   <body>
-    <main>
-      <div class="navbar"></div>
+    <div class="tc-page">
+      <div class="site-nav"></div>
       <div class="beranda-container"></div>
-      <div class="card-section"></div>
+      <section>
+        <div
+          class="carousel"
+          id="carousel"
+          aria-label="Daftar acara Pop Market"
+        >
+      </div>
+        <nav class="dots" id="dots" aria-label="Pilih acara"></nav>
+      </section>
       <div class="footer"></div>
-    </main>
+    </div>
   </body>
+  <script src="js/storage.js"></script>
+  <script src="/js/seed.js"></script>
   <script src="/js/layout.js"></script>
 </html>

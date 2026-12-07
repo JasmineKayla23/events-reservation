@@ -16,16 +16,25 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html,
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 button,
 a {
   font: inherit;
 }
-.page-shell {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
+
+
 .navbar-html {
   flex: 0 0 auto;
   background: #fff;
@@ -167,8 +176,8 @@ a:focus-visible {
 }
 .events {
   width: min(100%, 1280px);
-  margin: 0 auto;
-  padding: 48px;  
+  margin: 1rem auto;
+  padding: 1rem;
 }
 .events h2 {
   margin: 0 0 20px;
@@ -345,37 +354,4 @@ a:focus-visible {
     gap: 4px;
     text-align: center;
   }
-}
-
-/* Pastikan halaman mengisi viewport tanpa celah dari reset stylesheet lain. */
-html,
-body {
-  width: 100%;
-  min-width: 320px;
-  min-height: 100%;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-}
-
-.page-shell {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar-html,
-main,
-.hero,
-.Footer {
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
 }
