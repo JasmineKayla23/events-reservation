@@ -22,6 +22,8 @@ const initLayout = async () => {
     loadComponent(".ticket-container", "/tiket-saya.html"),
     loadComponent(".footer", "/footer.html"),
     loadComponent(".sidebar-container", "/sidebar.html"),
+    loadComponent(".sitebar_container", "/sidebar.html"),
+    loadComponent(".footer_container", "/footer.html"),
 
     // ticketContainer.html
     loadComponent(".tc-nav", "/navbar.html"),
@@ -101,14 +103,13 @@ const myTicketCard = () => {
 
 const eventsCard = () => {
   const events = DB.get("events");
-  console.log(events);
   return events
     .map(
       (event) => `
     <article class="card-outer" id="${event.id}">
       <div class="market-card">
         <span class="badge">${event.category}</span>
-        <h3>${event.location}</h3>
+        <h3>${event.name}</h3>
         <p class="meta">${event.date}<br />${event.location}</p>
         <div class="divider" aria-hidden="true"></div>
         <div class="ticket-row">
@@ -157,7 +158,6 @@ const setActiveNav = () => {
 
 setActiveNav();
 
-
 // safe run function one's not kills the other
 const safeRun = (fn) => {
   try {
@@ -166,4 +166,3 @@ const safeRun = (fn) => {
     console.error(`Failed Run ${fn} = ${err}`);
   }
 };
-
