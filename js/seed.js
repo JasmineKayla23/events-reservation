@@ -10,11 +10,30 @@ function seedData(force = false) {
 
   DB.set("users", [
     {
-      id: "usr_admin",
-      nama: "Admin Event",
-      email: "admin@event.id",
-      password: "admin123",
-      role: "admin",
+        id: 'EV-005',
+        name: 'Pasar Kreatif Akhir Pekan',
+        category: 'Market',
+        date: '2027-01-23',
+        location: 'Gudang Sarinah, Jakarta',
+        price: 45000,
+        sold: 120,
+        capacity: 350,
+        status: 'Penjualan aktif',
+        icon: '❀',
+        style: 'market'
+    },
+    {
+        id: 'EV-001',
+        name: 'Senja di Selatan Vol. 1',
+        category: 'Musik',
+        date: '2026-12-05',
+        location: 'M Bloc Space, Jakarta',
+        price: 125000,
+        sold: 342,
+        capacity: 500,
+        status: 'Penjualan aktif',
+        icon: '♫',
+        style: 'music'
     },
     {
       id: "usr_321",
