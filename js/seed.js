@@ -10,7 +10,7 @@ function seedData(force = false) {
 
   DB.set("users", [
     {
-        id: 'EV-005',
+        id: 'ma-001',
         name: 'Pasar Kreatif Akhir Pekan',
         category: 'Market',
         date: '2027-01-23',
@@ -21,6 +21,71 @@ function seedData(force = false) {
         status: 'Penjualan aktif',
         icon: '❀',
         style: 'market'
+    },
+    {
+      id: 'mo-002',
+      name: 'Pasar Kaget Kemang',
+      category: 'Market',
+      date: '2027-01-30',
+      location: 'Kemang Village, Jakarta',
+      price: 25000,
+      sold: 95,
+      capacity: 250,
+      status: 'Penjualan aktif',
+      icon: '✿',
+      style: 'market'
+    },
+    {
+      id: 'mo-003',
+      name: 'Thrift & Vintage Fair',
+      category: 'Market',
+      date: '2027-02-06',
+      location: 'Pos Bloc, Jakarta',
+      price: 30000,
+      sold: 210,
+      capacity: 400,
+      status: 'Penjualan aktif',
+      icon: '❀',
+      style: 'market'
+    },
+    {
+      id: 'mo-004',
+      name: 'Festival Jajanan Nusantara',
+      category: 'Market',
+      date: '2027-02-13',
+      location: 'Lapangan Banteng, Jakarta',
+      price: 20000,
+      sold: 480,
+      capacity: 800,
+      status: 'Penjualan aktif',
+      icon: '✾',
+      style: 'market'
+    },
+    {
+      id: 'mo-005',
+      name: 'Bazar Buku & Zine',
+      category: 'Market',
+      date: '2027-02-20',
+      location: 'Perpustakaan Jakarta, Cikini',
+      price: 15000,
+      sold: 60,
+      capacity: 200,
+      status: 'Segera dibuka',
+      icon: '✿',
+      style: 'market'
+    },
+    {
+      id: 'mo-006',
+      name: 'Pasar Tanaman Hias Urban',
+      category: 'Market',
+      date: '2027-02-27',
+      location: 'Taman Menteng, Jakarta',
+      price: 10000,
+      sold: 0,
+      capacity: 300,
+      status: 'Segera dibuka',
+      icon: '❀',
+      style: 'market'
     },
     {
         id: 'EV-001',
