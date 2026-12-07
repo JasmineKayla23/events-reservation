@@ -28,7 +28,7 @@ const initLayout = async () => {
     loadComponent(".tc-content", "/tiket-saya.html"),
     loadComponent(".tc-footer", "/footer.html"),
   ]);
-
+ 
   // call ticket and event function
   safeRun(renderCards);
   safeRun(renderMyTicket);
@@ -101,14 +101,13 @@ const myTicketCard = () => {
 
 const eventsCard = () => {
   const events = DB.get("events");
-  console.log(events);
   return events
     .map(
       (event) => `
     <article class="card-outer" id="${event.id}">
       <div class="market-card">
         <span class="badge">${event.category}</span>
-        <h3>${event.location}</h3>
+        <h3>${event.name}</h3>
         <p class="meta">${event.date}<br />${event.location}</p>
         <div class="divider" aria-hidden="true"></div>
         <div class="ticket-row">

@@ -5,8 +5,19 @@ function seedData(force = false) {
 
   const H = 3600 * 1000; // 1 jam dalam milidetik
   const D = 24 * H; // 1 hari dalam milidetik
-  const now = Date.now(); // date object sekarang
-  const iso = (ms) => new Date(ms).toISOString();
+  const now = Date.UTC(); // date object sekarang
+  const iso = (ms) => {
+    const date = new Date(ms);
+    const day = String(date.getUTCDate()).padStart(2, "0");
+    const month = date.toLocaleString("en-GB", {
+      month: "short",
+      timeZone: "UTC",
+    });
+    const year = date.getUTCFullYear();
+
+    return `${day}-${month}-${year}`;
+  };
+
 
   DB.set("users", [
     {
@@ -29,7 +40,7 @@ function seedData(force = false) {
       id: "EV-001",
       name: "Senja di Selatan Vol. 1",
       category: "Musik",
-      date: iso(now + 3 * D),
+      date: iso(Date.parse("2026-12-10T04:21:37.216Z")),
       location: "M Bloc Space, Jakarta",
       price: 125000,
       sold: 342,
@@ -42,7 +53,7 @@ function seedData(force = false) {
       id: "GHU-576",
       name: "Firasat",
       category: "Musik",
-      date: iso(now + 3 * D),
+      date: iso(iso + 3 * D),
       location: "Jakarta International Stadium",
       price: 125000,
       sold: 342,
@@ -55,7 +66,7 @@ function seedData(force = false) {
       id: "EV-002",
       name: "Pasar Sore: Local Finds",
       category: "Market",
-      date: iso(now + 7 * D),
+      date: iso(Date.parse(now + 7 * D)),
       location: "Taman Ismail Marzuki",
       price: 35000,
       sold: 186,
@@ -68,7 +79,7 @@ function seedData(force = false) {
       id: "EV-003",
       name: "Ruang Rupa: Keramik Dasar",
       category: "Workshop",
-      date: iso(now + 30 * D),
+      date: iso(Date.parse(now.getTime() + 30 * D)),
       location: "Kemang, Jakarta",
       price: 200000,
       sold: 28,
@@ -81,7 +92,7 @@ function seedData(force = false) {
       id: "EV-004",
       name: "Nada Tengah Malam",
       category: "Musik",
-      date: iso(now + 37 * D),
+      date: iso(Date.parse(now + 37 * D)),
       location: "Bengkel Space, Jakarta",
       price: 150000,
       sold: 410,
@@ -102,13 +113,12 @@ function seedData(force = false) {
       name: "Senja di Selatan Vol. 1",
       date: iso(now + 3 * D),
       location: "M Bloc Space, Jakarta",
-    }
+    },
   ]);
   DB.set("ticketTypes", ["VIP", "Regular", "Early Bird"]);
 
   localStorage.setItem(flag, new Date().toISOString());
   return true;
 }
-
 
 seedData();
