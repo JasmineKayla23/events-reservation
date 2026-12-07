@@ -1,6 +1,19 @@
 // helper untuk menyiapkan data awal
 const initialEvents = [
     {
+        id: 'EV-005',
+        name: 'Pasar Kreatif Akhir Pekan',
+        category: 'Market',
+        date: '2027-01-23',
+        location: 'Gudang Sarinah, Jakarta',
+        price: 45000,
+        sold: 120,
+        capacity: 350,
+        status: 'Penjualan aktif',
+        icon: '❀',
+        style: 'market'
+    },
+    {
         id: 'EV-001',
         name: 'Senja di Selatan Vol. 1',
         category: 'Musik',
