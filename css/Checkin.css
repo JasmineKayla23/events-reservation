@@ -125,9 +125,9 @@ a {
 
 /* ================= Layout ================= */
 .layout {
-    display: grid;
-    grid-template-columns: var(--sidebar-w) 1fr;
-    min-height: calc(100vh - var(--topbar-h));
+   display: grid;
+  grid-template-columns: 400px 1fr;
+  min-height: calc(100vh - 70px);
 }
 
 /* ================= Sidebar ================= */
@@ -137,7 +137,7 @@ a {
     padding: 34px 15px 24px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap:3rem
 }
 
 .side-label {

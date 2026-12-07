@@ -1,4 +1,5 @@
 function seedData(force = false) {
+  console.log("Seed  running...")
   const flag = DB.PREFIX + "seeded";
   if (localStorage.getItem(flag) && !force) return false;
   if (force) localStorage.clearAll();
@@ -21,19 +22,6 @@ function seedData(force = false) {
 
   DB.set("users", [
     {
-        id: 'EV-005',
-        name: 'Pasar Kreatif Akhir Pekan',
-        category: 'Market',
-        date: '2027-01-23',
-        location: 'Gudang Sarinah, Jakarta',
-        price: 45000,
-        sold: 120,
-        capacity: 350,
-        status: 'Penjualan aktif',
-        icon: '❀',
-        style: 'market'
-    },
-    {
         id: 'EV-001',
         name: 'Senja di Selatan Vol. 1',
         category: 'Musik',
@@ -55,11 +43,24 @@ function seedData(force = false) {
     },
   ]);
   DB.set("events", [
+      {
+        id: 'EV-005',
+        name: 'Pasar Kreatif Akhir Pekan',
+        category: 'Market',
+        date: '2027-01-23',
+        location: 'Gudang Sarinah, Jakarta',
+        price: 45000,
+        sold: 120,
+        capacity: 350,
+        status: 'Penjualan aktif',
+        icon: '❀',
+        style: 'market'
+    },
     {
       id: "EV-001",
       name: "Senja di Selatan Vol. 1",
       category: "Musik",
-      date: iso(Date.parse("2026-12-10T04:21:37.216Z")),
+      date: iso("2026-12-10T04:21:37.216Z"),
       location: "M Bloc Space, Jakarta",
       price: 125000,
       sold: 342,
@@ -72,7 +73,7 @@ function seedData(force = false) {
       id: "GHU-576",
       name: "Firasat",
       category: "Musik",
-      date: iso(iso + 3 * D),
+      date: "2026-Nov-15",
       location: "Jakarta International Stadium",
       price: 125000,
       sold: 342,
@@ -85,7 +86,7 @@ function seedData(force = false) {
       id: "EV-002",
       name: "Pasar Sore: Local Finds",
       category: "Market",
-      date: iso(Date.parse(now + 7 * D)),
+      date: "15-Nov-2025",
       location: "Taman Ismail Marzuki",
       price: 35000,
       sold: 186,
@@ -98,7 +99,7 @@ function seedData(force = false) {
       id: "EV-003",
       name: "Ruang Rupa: Keramik Dasar",
       category: "Workshop",
-      date: iso(Date.parse(now.getTime() + 30 * D)),
+      date:  "2026-Des-9",
       location: "Kemang, Jakarta",
       price: 200000,
       sold: 28,
@@ -111,7 +112,7 @@ function seedData(force = false) {
       id: "EV-004",
       name: "Nada Tengah Malam",
       category: "Musik",
-      date: iso(Date.parse(now + 37 * D)),
+      date: "2026-Nov-12",
       location: "Bengkel Space, Jakarta",
       price: 150000,
       sold: 410,
@@ -130,7 +131,7 @@ function seedData(force = false) {
       status: "Belum Check-in",
       category: "Konser",
       name: "Senja di Selatan Vol. 1",
-      date: iso(now + 3 * D),
+      date:"2026-Nov-15",
       location: "M Bloc Space, Jakarta",
     },
   ]);

@@ -22,13 +22,15 @@ const initLayout = async () => {
     loadComponent(".ticket-container", "/tiket-saya.html"),
     loadComponent(".footer", "/footer.html"),
     loadComponent(".sidebar-container", "/sidebar.html"),
+    loadComponent(".sitebar_container", "/sidebar.html"),
+    loadComponent(".footer_container", "/footer.html"),
 
     // ticketContainer.html
     loadComponent(".tc-nav", "/navbar.html"),
     loadComponent(".tc-content", "/tiket-saya.html"),
     loadComponent(".tc-footer", "/footer.html"),
   ]);
- 
+
   // call ticket and event function
   safeRun(renderCards);
   safeRun(renderMyTicket);
@@ -156,7 +158,6 @@ const setActiveNav = () => {
 
 setActiveNav();
 
-
 // safe run function one's not kills the other
 const safeRun = (fn) => {
   try {
@@ -165,4 +166,3 @@ const safeRun = (fn) => {
     console.error(`Failed Run ${fn} = ${err}`);
   }
 };
-
