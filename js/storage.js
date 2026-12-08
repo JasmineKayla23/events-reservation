@@ -1,7 +1,6 @@
 /* storage.js - helper CRUD untuk localStorage (pengganti database) */
 const DB = {
   PREFIX: "evt_",
-  // helper model untuk tabel-tabel yang digunakan
   TABLES: [
     "users",
     "events",
@@ -11,7 +10,6 @@ const DB = {
     "eTickets",
   ],
 
-  // helper untuk membaca dan menulis data ke localStorage
   get(table) {
     try {
       return JSON.parse(localStorage.getItem(this.PREFIX + table)) || [];
@@ -21,7 +19,6 @@ const DB = {
     }
   },
 
-  // helper untuk menyimpan data ke localStorage
   set(table, rows) {
     try {
       localStorage.setItem(this.PREFIX + table, JSON.stringify(rows));
@@ -32,7 +29,6 @@ const DB = {
     }
   },
 
-  // helper untuk generate ID yang unique
   uid(prefix) {
     return (
       prefix +
@@ -42,17 +38,14 @@ const DB = {
     );
   },
 
-  // helper untuk mencari data dalam tabel berdasarkan ID
   find(table, id) {
     return this.get(table).find((r) => r.id === id) || null;
   },
 
-  // helper untuk mencari data dalam tabel berdasarkan kondisi tertentu
   where(table, predicate) {
     return this.get(table).filter(predicate);
   },
 
-  // helper untuk menambahkan data baru ke tabel
   insert(table, row) {
     const rows = this.get(table);
     const newRow = { id: this.uid(table.slice(0, 3)), ...row };
@@ -61,7 +54,6 @@ const DB = {
     return newRow;
   },
 
-  // helper untuk memperbarui data dalam tabel berdasarkan ID
   update(table, id, patch) {
     const rows = this.get(table);
     const i = rows.findIndex((r) => r.id === id);
@@ -71,7 +63,6 @@ const DB = {
     return rows[i];
   },
 
-  // helper untuk menghapus data dari tabel berdasarkan ID
   remove(table, id) {
     const rows = this.get(table);
     const next = rows.filter((r) => r.id !== id);

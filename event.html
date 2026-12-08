@@ -1,188 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Event - Panggung Admin</title>
-    <style>
-      html,
-body {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-body {
-  display: flex !important;
-  flex-direction: column !important;
-}
-    </style>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    />
-    <link rel="stylesheet" href="css/event.css" />
-  </head>
-  <body>
-    <div class="event_container">
-      <header class="topbar">
-        <a href="index.html" class="brand">
-          <span class="brand-logo">P</span>
-          <span class="brand-nama">Panggung</span>
-        </a>
-
-        <nav class="topbar-menu">
-          <a href="index.html">Beranda</a>
-          <a href="tiket-saya.html">Tiket saya</a>
-          <a href="admin.html" class="aktif">Admin</a>
-          <div class="pengguna">
-            <span class="avatar">AD</span>
-            <div class="pengguna-info">
-              <strong>Halo, Admin</strong>
-              <small>Administrator</small>
-            </div>
-          </div>
-          <a href="login.html">Keluar</a>
-        </nav>
-      </header>
-
-      <div class="layout">
-        <section class="sitebar_container"></section>
-        <main class="konten">
-          <section class="judul-halaman">
-            <div>
-              <p class="eyebrow">Kelola acara</p>
-              <h1>Event</h1>
-              <p class="deskripsi">Buat dan pantau semua event Panggung.</p>
-            </div>
-            <button type="button" class="btn-utama">+ &nbsp;Buat event</button>
-          </section>
-
-          <section class="statistik">
-            <div class="kartu-stat">
-              <small>Total event</small>
-              <strong>4</strong>
-            </div>
-            <div class="kartu-stat">
-              <small>Event berlangsung</small>
-              <strong>2</strong>
-            </div>
-            <div class="kartu-stat">
-              <small>Akan datang</small>
-              <strong>2</strong>
-            </div>
-          </section>
-
-          <section class="panel">
-            <div class="toolbar">
-              <div class="cari">
-                <span class="cari-ikon">&#9906;</span>
-                <input type="search" placeholder="Cari nama event..." />
-              </div>
-              <div class="toolbar-aksi">
-                <select>
-                  <option>Semua status</option>
-                  <option>Berlangsung</option>
-                  <option>Akan datang</option>
-                  <option>Draft</option>
-                </select>
-                <button type="button" class="btn-garis">
-                  &#8595; &nbsp;Ekspor
-                </button>
-              </div>
-            </div>
-
-            <div class="tabel-bungkus">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Nama event</th>
-                    <th>Tanggal &amp; lokasi</th>
-                    <th>Kategori</th>
-                    <th>Tiket terjual</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <div class="nama-event">
-                        <span class="thumb">&#10022;</span>
-                        <div>
-                          <strong>Thrift &amp; Chill Pop-Up Market</strong>
-                          <small>Oleh Admin Panggung</small>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <strong class="tebal"
-                        >12 Des 2026 &middot; 10.00 WIB</strong
-                      >
-                      <small>M Bloc Space, Jakarta</small>
-                    </td>
-                    <td>Pameran</td>
-                    <td>280 / 400</td>
-                    <td><span class="badge hijau">Berlangsung</span></td>
-                    <td>
-                      <button type="button" class="btn-edit">Edit</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="nama-event">
-                        <span class="thumb">&#9835;</span>
-                        <div>
-                          <strong>Panggung Senja: Live Sessions</strong>
-                          <small>Oleh Admin Panggung</small>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <strong class="tebal"
-                        >19 Des 2026 &middot; 16.00 WIB</strong
-                      >
-                      <small>Taman Ismail Marzuki</small>
-                    </td>
-                    <td>Musik</td>
-                    <td>156 / 250</td>
-                    <td><span class="badge kuning">Akan datang</span></td>
-                    <td>
-                      <button type="button" class="btn-edit">Edit</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="nama-event">
-                        <span class="thumb">&#9998;</span>
-                        <div>
-                          <strong>Ruang Kreatif Workshop</strong>
-                          <small>Oleh Admin Panggung</small>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <strong class="tebal"
-                        >8 Jan 2027 &middot; 13.00 WIB</strong
-                      >
-                      <small>Dia.lo.gue Artspace</small>
-                    </td>
-                    <td>Workshop</td>
-                    <td>0 / 80</td>
-                    <td><span class="badge abu">Draft</span></td>
-                    <td>
-                      <button type="button" class="btn-edit">Edit</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </main>
-      </div>
-      <footer class="footer_container"></footer>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail event - Panggung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+  <main id="main" class="container page">
+    <h1>Detail event</h1>
+    <p class="page__sub">Informasi event dan pilihan kategori tiket tampil di sini.</p>
+    <div class="empty">
+      <h3>Halaman ini belum aktif</h3>
+      <p>Fitur untuk halaman ini dibuat pada milestone Hari 7.</p>
     </div>
-    <script src="/js/layout.js"></script>
-  </body>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+</body>
 </html>

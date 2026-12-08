@@ -1,287 +1,165 @@
+/* seed.js - data dummy awal. Hanya berjalan sekali (dicek lewat flag 'seeded'). */
 function seedData(force = false) {
-  console.log("Seed  running...")
   const flag = DB.PREFIX + "seeded";
   if (localStorage.getItem(flag) && !force) return false;
-  if (force) localStorage.clearAll();
+  if (force) DB.clearAll();
 
-  const H = 3600 * 1000; // 1 jam dalam milidetik
-  const D = 24 * H; // 1 hari dalam milidetik
-  const now = Date.UTC(); // date object sekarang
-  const iso = (ms) => {
-    const date = new Date(ms);
-    const day = String(date.getUTCDate()).padStart(2, "0");
-    const month = date.toLocaleString("en-GB", {
-      month: "short",
-      timeZone: "UTC",
-    });
-    const year = date.getUTCFullYear();
-
-    return `${day}-${month}-${year}`;
-  };
-
+  const H = 3600 * 1000,
+    D = 24 * H,
+    now = Date.now();
+  const iso = (ms) => new Date(ms).toISOString();
 
   DB.set("users", [
-    {
-      id: "usr_321",
-      nama: "Yves Constantine",
-      email: "yves_15@mail.com",
-      password: "yves123",
-      role: "guest",
-    },
-  ]);
-  DB.set("events", [
+    Auth.makeUser(
       {
-        id: 'ma-001',
-        name: 'Pasar Kreatif Akhir Pekan',
-        category: 'Market',
-        date: '2027-01-23',
-        location: 'Gudang Sarinah, Jakarta',
-        price: 45000,
-        sold: 120,
-        capacity: 350,
-        status: 'Penjualan aktif',
-        icon: '❀',
-        style: 'market'
-    },
-    {
-      id: 'mo-002',
-      name: 'Pasar Kaget Kemang',
-      category: 'Market',
-      date: '2027-01-30',
-      location: 'Kemang Village, Jakarta',
-      price: 25000,
-      sold: 95,
-      capacity: 250,
-      status: 'Penjualan aktif',
-      icon: '✿',
-      style: 'market'
-    },
-    {
-      id: 'mo-003',
-      name: 'Thrift & Vintage Fair',
-      category: 'Market',
-      date: '2027-02-06',
-      location: 'Pos Bloc, Jakarta',
-      price: 30000,
-      sold: 210,
-      capacity: 400,
-      status: 'Penjualan aktif',
-      icon: '❀',
-      style: 'market'
-    },
-    {
-      id: 'mo-004',
-      name: 'Festival Jajanan Nusantara',
-      category: 'Market',
-      date: '2027-02-13',
-      location: 'Lapangan Banteng, Jakarta',
-      price: 20000,
-      sold: 480,
-      capacity: 800,
-      status: 'Penjualan aktif',
-      icon: '✾',
-      style: 'market'
-    },
-    {
-      id: 'mo-005',
-      name: 'Bazar Buku & Zine',
-      category: 'Market',
-      date: '2027-02-20',
-      location: 'Perpustakaan Jakarta, Cikini',
-      price: 15000,
-      sold: 60,
-      capacity: 200,
-      status: 'Segera dibuka',
-      icon: '✿',
-      style: 'market'
-    },
-    {
-      id: 'mo-006',
-      name: 'Pasar Tanaman Hias Urban',
-      category: 'Market',
-      date: '2027-02-27',
-      location: 'Taman Menteng, Jakarta',
-      price: 10000,
-      sold: 0,
-      capacity: 300,
-      status: 'Segera dibuka',
-      icon: '❀',
-      style: 'market'
-    },
-    {
-        id: 'EV-001',
-        name: 'Senja di Selatan Vol. 1',
-        category: 'Musik',
-        date: '2026-12-05',
-        location: 'M Bloc Space, Jakarta',
-        price: 125000,
-        sold: 342,
-        capacity: 500,
-        status: 'Penjualan aktif',
-        icon: '♫',
-        style: 'music'
-    },
+        id: "usr_admin",
+        nama: "Admin Event",
+        email: "admin@event.id",
+        role: "admin",
+      },
+      "admin123",
+    ),
+    Auth.makeUser(
       {
-        id: 'EV-005',
-        name: 'Pasar Kreatif Akhir Pekan',
-        category: 'Market',
-        date: '2027-01-23',
-        location: 'Gudang Sarinah, Jakarta',
-        price: 45000,
-        sold: 120,
-        capacity: 350,
-        status: 'Penjualan aktif',
-        icon: '❀',
-        style: 'market'
-    },
-    {
-      id: "EV-001",
-      name: "Senja di Selatan Vol. 1",
-      category: "Musik",
-      date: iso("2026-12-10T04:21:37.216Z"),
-      location: "M Bloc Space, Jakarta",
-      price: 125000,
-      sold: 342,
-      capacity: 500,
-      status: "Penjualan aktif",
-      icon: "♫",
-      style: "music",
-    },
-    {
-      id: 'EV-006',
-      name: 'Nada Pagi Sunday Live',
-      category: 'Musik',
-      date: '2026-12-13',
-      location: 'Hall Basket Senayan, Jakarta',
-      price: 100000,
-      sold: 215,
-      capacity: 400,
-      status: 'Penjualan aktif',
-      icon: '♫',
-      style: 'music'
-    },
-    {
-      id: 'EV-007',
-      name: 'Jazz di Tengah Kota',
-      category: 'Musik',
-      date: '2026-12-12',
-      location: 'Taman Ismail Marzuki, Jakarta',
-      price: 150000,
-      sold: 410,
-      capacity: 600,
-      status: 'segera dibuka',
-      icon: '♫',
-      style: 'music'
-    },
-    {
-      id: 'EV-008',
-      name: 'Indie Fest Malam Minggu',
-      category: 'Musik',
-      date: '2026-12-19',
-      location: 'Lapangan Banteng, Jakarta',
-      price: 90000,
-      sold: 780,
-      capacity: 1000,
-      status: 'Penjualan aktif',
-      icon: '♫',
-      style: 'music'
-    },
-    {
-      id: 'EV-009',
-      name: 'Akustik Sore Bersama',
-      category: 'Musik',
-      date: '2026-12-27',
-      location: 'Kota Tua, Jakarta',
-      price: 75000,
-      sold: 120,
-      capacity: 300,
-      status: 'Segera dibuka',
-      icon: '♫',
-      style: 'music'
-    },
-    {
-      id: 'EV-0010',
-      name: 'Konser Akhir Tahun 2026',
-      category: 'Musik',
-      date: '2026-12-31',
-      location: 'Istora Senayan, Jakarta',
-      price: 300000,
-      sold: 2000,
-      capacity: 2000,
-      status: 'Tiket habis',
-      icon: '♫',
-      style: 'music'
-    },
-    {
-      id: "GHU-576",
-      name: "Firasat",
-      category: "Musik",
-      date: "2026-Nov-15",
-      location: "Jakarta International Stadium",
-      price: 125000,
-      sold: 342,
-      capacity: 500,
-      status: "Penjualan aktif",
-      icon: "♫",
-      style: "music",
-    },
-    {
-      id: "EV-002",
-      name: "Pasar Sore: Local Finds",
-      category: "Market",
-      date: "15-Nov-2025",
-      location: "Taman Ismail Marzuki",
-      price: 35000,
-      sold: 186,
-      capacity: 300,
-      status: "Penjualan aktif",
-      icon: "✿",
-      style: "market",
-    },
-    {
-      id: "EV-003",
-      name: "Ruang Rupa: Keramik Dasar",
-      category: "Workshop",
-      date:  "2026-Des-9",
-      location: "Kemang, Jakarta",
-      price: 200000,
-      sold: 28,
-      capacity: 40,
-      status: "Segera dibuka",
-      icon: "◒",
-      style: "workshop",
-    },
-    {
-      id: "EV-004",
-      name: "Nada Tengah Malam",
-      category: "Musik",
-      date: "2026-Nov-12",
-      location: "Bengkel Space, Jakarta",
-      price: 150000,
-      sold: 410,
-      capacity: 600,
-      status: "Penjualan aktif",
-      icon: "♪",
-      style: "jazz",
-    },
+        id: "usr_budi",
+        nama: "Budi Santoso",
+        email: "budi@mail.com",
+        role: "visitor",
+      },
+      "budi123",
+    ),
   ]);
-  DB.set("orderItems", [
-    {
-      id: "order_001",
-      orderId: "ORD-001",
-      userId: "budi",
-      ticketType: "VIP",
-      status: "Belum Check-in",
-      category: "Konser",
-      name: "Senja di Selatan Vol. 1",
-      date:"2026-Nov-15",
-      location: "M Bloc Space, Jakarta",
-    },
-  ]);
-  DB.set("ticketTypes", ["VIP", "Regular", "Early Bird"]);
 
-  localStorage.setItem(flag, new Date().toISOString());
+  DB.set("events", [
+    {
+      id: "evt_1",
+      nama: "Senja di Kota - Indie Fest",
+      kategori: "konser",
+      tanggal: iso(now + 30 * D),
+      venue: "GOR Soemantri, Jakarta",
+      deskripsi: "Festival musik indie dengan 8 band lokal.",
+      poster: "",
+      status: "published",
+    },
+    {
+      id: "evt_2",
+      nama: "Thrift & Chill Pop-Up Market",
+      kategori: "market",
+      tanggal: iso(now + 14 * D),
+      venue: "Blok M Square, Jakarta",
+      deskripsi: "Pasar thrift, vinyl, dan zine dari 40 lapak.",
+      poster: "",
+      status: "published",
+    },
+    {
+      id: "evt_3",
+      nama: "Workshop Sablon & Zine",
+      kategori: "workshop",
+      tanggal: iso(now + 21 * D),
+      venue: "Ruang Kreatif Kemang",
+      deskripsi: "Belajar sablon manual dan membuat zine sendiri.",
+      poster: "",
+      status: "published",
+    },
+    {
+      id: "evt_4",
+      nama: "Pasar Kreatif Akhir Pekan",
+      kategori: "market",
+      tanggal: iso(now + 25 * D),
+      venue: "Gudang Sarinah, Jakarta",
+      deskripsi: "Belajar sablon manual dan membuat zine sendiri.",
+      poster: "",
+      status: "published",
+    },
+    {
+      id: "evt_5",
+      nama: "Thrift & Vintage Fair",
+      kategori: "market",
+      tanggal: "2027-02-06",
+      venue: "Pos Bloc, Jakarta",
+      status: "published",
+      poster: "",
+    },
+  ]);
+
+  /* saleStart sengaja dibuat bervariasi supaya countdown (Hari 8) mudah diuji */
+  DB.set("ticketTypes", [
+    {
+      id: "tkt_1a",
+      eventId: "evt_1",
+      nama: "Early Bird",
+      harga: 75000,
+      kuota: 100,
+      terjual: 0,
+      saleStart: iso(now - 2 * D),
+      saleEnd: iso(now + 7 * D),
+    },
+    {
+      id: "tkt_1b",
+      eventId: "evt_1",
+      nama: "Regular",
+      harga: 120000,
+      kuota: 300,
+      terjual: 0,
+      saleStart: iso(now + 10 * 60 * 1000),
+      saleEnd: iso(now + 28 * D),
+    },
+    {
+      id: "tkt_1c",
+      eventId: "evt_1",
+      nama: "VIP",
+      harga: 250000,
+      kuota: 50,
+      terjual: 0,
+      saleStart: iso(now + 1 * D),
+      saleEnd: iso(now + 28 * D),
+    },
+    {
+      id: "tkt_2a",
+      eventId: "evt_2",
+      nama: "Regular",
+      harga: 15000,
+      kuota: 500,
+      terjual: 0,
+      saleStart: iso(now - 1 * D),
+      saleEnd: iso(now + 13 * D),
+    },
+    {
+      id: "tkt_2b",
+      eventId: "evt_2",
+      nama: "Fast Pass",
+      harga: 35000,
+      kuota: 100,
+      terjual: 0,
+      saleStart: iso(now + 2 * H),
+      saleEnd: iso(now + 13 * D),
+    },
+    {
+      id: "tkt_3a",
+      eventId: "evt_3",
+      nama: "Peserta",
+      harga: 150000,
+      kuota: 25,
+      terjual: 0,
+      saleStart: iso(now + 3 * D),
+      saleEnd: iso(now + 20 * D),
+    },
+    {
+      id: "tkt_3b",
+      eventId: "evt_3",
+      nama: "Paket Bundle",
+      harga: 200000,
+      kuota: 15,
+      terjual: 0,
+      saleStart: iso(now + 3 * D),
+      saleEnd: iso(now + 20 * D),
+    },
+  ]);
+
+  DB.set("orders", []);
+  DB.set("orderItems", []);
+  DB.set("eTickets", []);
+
+  localStorage.setItem(flag, "1");
   return true;
 }
-
-seedData();

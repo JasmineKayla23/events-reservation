@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda - Panggung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+  <section class="hero">
+    <div class="container">
+      <h1>Tiket konser indie, pasar thrift, dan workshop kreatif.</h1>
+      <p>Pilih kategori tiket, amankan tempat saat war dibuka, lalu check-in dengan kode e-ticket.</p>
+      <a class="btn btn--highlight" href="#event-list">Lihat event</a>
+    </div>
+  </section>
+  <main id="main" class="container page">
+    <div id="notice"></div>
+    <h2>Event mendatang</h2>
+    <p class="page__sub">Filter dan pencarian ditambahkan pada Hari 6.</p>
+    <div id="event-list" class="grid"></div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (new URLSearchParams(location.search).has('denied')) {
+        document.getElementById('notice').innerHTML = '<div class="alert alert--error" role="alert">Anda tidak punya akses ke halaman itu.</div>';
+      }
+      const events = DB.get('events').filter(e => e.status === 'published');
+      const types = DB.get('ticketTypes');
+      const list = document.getElementById('event-list');
+
+      if (!events.length) {
+        list.innerHTML = '<div class="empty"><h3>Belum ada event</h3><p>Admin dapat menambahkan event dari panel admin.</p></div>';
+        return;
+      }
+
+      list.innerHTML = events.map(e => {
+        const prices = types.filter(t => t.eventId === e.id).map(t => t.harga);
+        const from = prices.length ? Util.rupiah(Math.min(...prices)) : 'Belum ada tiket';
+        return `
+          <article class="ticket-card">
+            <div class="ticket-card__body">
+              <span class="badge badge--${Util.esc(e.kategori)}">${Util.esc(Util.kategoriLabel(e.kategori))}</span>
+              <h3 class="ticket-card__title">${Util.esc(e.nama)}</h3>
+              <p class="ticket-card__meta">${Util.esc(Util.tanggal(e.tanggal))}</p>
+              <p class="ticket-card__meta">${Util.esc(e.venue)}</p>
+            </div>
+            <div class="ticket-card__stub">
+              <div><span class="ticket-card__label">Mulai dari</span><strong>${Util.esc(from)}</strong></div>
+              <a class="btn btn--sm" href="event.html?id=${encodeURIComponent(e.id)}">Lihat tiket</a>
+            </div>
+          </article>`;
+      }).join('');
+    });
+  </script>
+</body>
+
+</html>
