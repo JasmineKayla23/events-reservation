@@ -40,6 +40,17 @@ small {
   border-bottom: 1px solid var(--garis);
 }
 
+.layout > .sitebar_container {
+  width: var(--sidebar-w, 280px) !important;
+  max-width: var(--sidebar-w, 280px) !important;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: var(--dash-navy, #181d45);
+  overflow: hidden;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -103,6 +114,17 @@ small {
 .pengguna-info strong {
   display: block;
   font-size: 15px;
+}
+
+.layout > .sitebar_container {
+  width: var(--sidebar-w, 280px) !important;
+  max-width: var(--sidebar-w, 280px) !important;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: var(--dash-navy, #181d45);
+  overflow: hidden;
 }
 
 /* Layout */

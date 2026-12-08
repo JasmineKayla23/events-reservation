@@ -1,0 +1,92 @@
+/* Footer Panggung: full width + responsive */
+
+:root {
+  --footer-bg: #12163a;
+  --footer-text: #cfd3f5;
+  --footer-strong: #ffffff;
+  --footer-pad-x: 36px;
+  --footer-pad-y: 22px;
+}
+
+/* Outer placeholder in the page: <footer class="footer"></footer> */
+footer.footer {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: var(--footer-bg);
+  box-sizing: border-box;
+}
+
+/* Injected footer: <footer class="Footer"> */
+.Footer {
+  display: block;
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  color: var(--footer-text);
+  background: var(--footer-bg);
+  box-sizing: border-box;
+}
+
+/* Inner row: left text and right text pushed to opposite ends */
+.Footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: var(--footer-pad-y) var(--footer-pad-x);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.Footer-kiri,
+.Footer-kanan {
+  margin: 0;
+  color: var(--footer-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.Footer-kiri {
+  text-align: left;
+}
+
+.Footer-kanan {
+  text-align: right;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 980px) {
+  :root {
+    --footer-pad-x: 20px;
+    --footer-pad-y: 18px;
+  }
+}
+
+/* ---------- Mobile: stack and center ---------- */
+@media (max-width: 640px) {
+  .Footer-container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .Footer-kiri,
+  .Footer-kanan {
+    text-align: center;
+    font-size: 13px;
+  }
+}

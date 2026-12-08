@@ -22,6 +22,15 @@ function seedData(force = false) {
 
   DB.set("users", [
     {
+      id: "usr_321",
+      nama: "Yves Constantine",
+      email: "yves_15@mail.com",
+      password: "yves123",
+      role: "guest",
+    },
+  ]);
+  DB.set("events", [
+      {
         id: 'ma-001',
         name: 'Pasar Kreatif Akhir Pekan',
         category: 'Market',
@@ -112,15 +121,6 @@ function seedData(force = false) {
         icon: '♫',
         style: 'music'
     },
-    {
-      id: "usr_321",
-      nama: "Yves Constantine",
-      email: "yves_15@mail.com",
-      password: "yves123",
-      role: "guest",
-    },
-  ]);
-  DB.set("events", [
       {
         id: 'EV-005',
         name: 'Pasar Kreatif Akhir Pekan',
