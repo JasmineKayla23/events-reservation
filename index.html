@@ -16,17 +16,18 @@
   <div id="app-header"></div>
   <section class="hero">
     <div class="container">
-     <section class="header-container">
-     <aside class="brand-container">
-      <h1>Tiket konser indie, pasar thrift, dan workshop kreatif.</h1>
-      <p>Pilih kategori tiket, amankan tempat saat war dibuka, lalu check-in dengan kode e-ticket.</p>
-      <a class="btn btn--highlight" href="#event-list">Lihat event</a>
-     </aside>
-      <aside class="countdown" aria-label="Hitung mundur event">
-        <p class="countdown-label">War tiket Reguler dibuka dalam</p>
-        <div class="countdown-time" aria-label="0 jam, 9 menit, 41 detik"><span>00</span><b>:</b><span>09</span><b>:</b><span>41</span></div>
-      </aside>
-     </section>
+      <section class="header-container">
+        <aside class="brand-container">
+          <h1>Tiket konser indie, pasar thrift, dan workshop kreatif.</h1>
+          <p>Pilih kategori tiket, amankan tempat saat war dibuka, lalu check-in dengan kode e-ticket.</p>
+          <a class="btn btn--highlight" href="#event-list">Lihat event</a>
+        </aside>
+        <aside class="countdown" aria-label="Hitung mundur event">
+          <p class="countdown-label">War tiket Reguler dibuka dalam</p>
+          <div class="countdown-time" aria-label="0 jam, 9 menit, 41 detik">
+            <span>00</span><b>:</b><span>09</span><b>:</b><span>41</span></div>
+        </aside>
+      </section>
 
     </div>
   </section>
@@ -34,10 +35,13 @@
     <div id="notice"></div>
     <h2>Event mendatang</h2>
     <p class="page__sub">Filter dan pencarian ditambahkan pada Hari 6.</p>
-    <div id="event-list" class="grid"></div>
+    <div id="event-list" class="grid">
+      <!-- kartu muncul disini secara dinamis -->
+    </div>
   </main>
   <div id="app-footer"></div>
   <script src="js/storage.js"></script>
+  <script src="js/cards-events.js"></script>
   <script src="js/seed.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/auth.js"></script>
@@ -47,9 +51,9 @@
       if (new URLSearchParams(location.search).has('denied')) {
         document.getElementById('notice').innerHTML = '<div class="alert alert--error" role="alert">Anda tidak punya akses ke halaman itu.</div>';
       }
-      const events = DB.get('events').filter(e => e.status === 'published');
-      const types = DB.get('ticketTypes');
-      const list = document.getElementById('event-list');
+      const events = DB.get('events').filter(e => e.status === 'published'); // fetch table
+      const types = DB.get('ticketTypes'); // fetch table ticketTypes
+      const list = document.getElementById('event-list'); //  ambil element dengan id event-list
 
       if (!events.length) {
         list.innerHTML = '<div class="empty"><h3>Belum ada event</h3><p>Admin dapat menambahkan event dari panel admin.</p></div>';
