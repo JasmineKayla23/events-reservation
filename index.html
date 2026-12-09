@@ -26,11 +26,14 @@
             </p>
             <a class="btn btn--highlight" href="#event-list">Lihat event</a>
           </aside>
-          <aside class="countdown" aria-label="Hitung mundur event">
-            <p class="countdown-label">War tiket Reguler dibuka dalam</p>
-            <div class="countdown-time" aria-label="0 jam, 9 menit, 41 detik">
-              <span>00</span><b>:</b><span>09</span><b>:</b><span>41</span>
+          <aside class="countdown" aria-label="Jadwal pembukaan tiket">
+            <p class="countdown-label" id="countdown-label" aria-live="polite">Memuat jadwal tiket…</p>
+            <div class="countdown-time" id="ticket-countdown" role="timer" aria-label="Memuat hitung mundur">
+              <span data-days>00</span><b>:</b><span data-hours>00</span><b>:</b><span data-minutes>00</span><b>:</b><span data-seconds>00</span>
             </div>
+            <p class="countdown-units" id="countdown-units" aria-hidden="true">Hari : Jam : Menit : Detik</p>
+            <p class="countdown-detail" id="countdown-detail"></p>
+            <a class="btn btn--highlight btn--sm countdown-link" id="countdown-link" href="event.html" hidden>Lihat tiket</a>
           </aside>
         </section>
       </div>
@@ -84,8 +87,10 @@
     <script src="js/storage.js"></script>
     <script src="js/seed.js"></script>
     <script src="js/utils.js"></script>
-    <script src="js/cards-events.js"></script>
-   <script src="js/auth.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- layout.js seeds the first-visit data on DOMContentLoaded; load page renderers after it. -->
     <script src="js/layout.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/cards-events.js"></script>
   </body>
 </html>

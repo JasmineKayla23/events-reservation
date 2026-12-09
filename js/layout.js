@@ -1,10 +1,13 @@
 /* layout.js - navbar & footer dipakai bersama semua halaman. Menu mengikuti status login. */
+// nama brand
 const APP_NAME = "Panggung";
 
+// function untuk inisiasi navbar
 function buildNav(user, page) {
+  // default navigation sebelum user login , tampilannya hanya Beranda dan tiket saya
   const items = [{ href: "index.html", label: "Beranda" }];
   // jika admin yang login , tampilkan admin dan check in
-  if (user && user.role === "admin") {
+  if (user && user.role === "admin") { // klo usernya true dan rolenya admin 
     items.push(
       { href: "admin.html", label: "Admin" },
       { href: "checkin.html", label: "Check-in" },
@@ -25,6 +28,7 @@ function buildNav(user, page) {
   return html;
 }
 
+// buat render navbar , function ini panggil function builNav();
 function renderLayout() {
   if (typeof Auth !== "undefined") Auth.migrate();
   if (typeof seedData === "function") seedData();

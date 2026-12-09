@@ -1,14 +1,17 @@
+// guard untuk jaga page tertentu
 document.addEventListener("DOMContentLoaded", () => {
   if (new URLSearchParams(location.search).has("denied")) {
     document.getElementById("notice").innerHTML =
       '<div class="alert alert--error" role="alert">Anda tidak punya akses ke halaman itu.</div>';
   }
 
+  // ambil table events
   const allEvents = DB.get("events").filter((e) => e.status === "published");
-  const types = DB.get("ticketTypes");
-  const list = document.getElementById("event-list");
+  const types = DB.get("ticketTypes"); // ambil table ticketTypes
+  const list = document.getElementById("event-list"); // ambil element dengan ID event-list
   const filters = document.querySelector(".category-filters");
 
+  // function render events
   function renderEvents(category = "all") {
     const events =
       category === "all"
