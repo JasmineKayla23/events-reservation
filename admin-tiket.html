@@ -12,6 +12,7 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/ticket-categories.css" />
+    <link rel="stylesheet" href="css/tiket-logic.css" />
   </head>
 
   <body>
@@ -22,188 +23,50 @@
         <header class="tk-head">
           <div>
             <h1 class="tk-title">Kategori tiket</h1>
-            <p class="tk-sub">
-              Atur harga, kuota, dan jadwal war tiket tiap event.
-            </p>
+            <p class="tk-sub">Atur harga, kuota, dan jadwal war tiket tiap event.</p>
           </div>
-          <button type="button" class="tk-btn">+ Tambah kategori</button>
+          <button type="button" class="tk-btn" data-add-category>+ Tambah kategori</button>
         </header>
 
         <div class="tk-layout">
-          <!-- DAFTAR KATEGORI -->
           <section class="tk-panel" aria-labelledby="cat-title">
             <div class="tk-panel__head">
               <div>
                 <h2 id="cat-title">Semua kategori</h2>
-                <p class="tk-muted">4 kategori di 2 event</p>
+                <p class="tk-muted" id="category-count">Memuat kategori…</p>
               </div>
-              <select class="tk-select" aria-label="Filter event">
-              
-              </select>
+              <select class="tk-select" id="event-filter" aria-label="Filter event"></select>
             </div>
-
-            <ul class="tk-list">
-              <li class="tk-ticket">
-                <div class="tk-ticket__main">
-                  <p class="tk-ticket__name"><i class="tk-dot"></i>Regular</p>
-                  <p class="tk-ticket__event">
-                    Thrift &amp; Chill Pop-Up Market
-                  </p>
-                  <div class="tk-meter__label">
-                    <span>Terjual</span><strong>180 / 500</strong>
-                  </div>
-                  <div
-                    class="tk-meter"
-                    role="meter"
-                    aria-label="Kuota Regular terjual"
-                    aria-valuemin="0"
-                    aria-valuemax="500"
-                    aria-valuenow="180"
-                  >
-                    <span style="width: 36%"></span>
-                  </div>
-                </div>
-                <div class="tk-ticket__stub">
-                  <span class="tk-price">Rp 35.000</span>
-                  <span class="tk-status">Tersedia</span>
-                </div>
-              </li>
-
-              <li class="tk-ticket tk-ticket--gold tk-ticket--full">
-                <div class="tk-ticket__main">
-                  <p class="tk-ticket__name"><i class="tk-dot"></i>Fast Pass</p>
-                  <p class="tk-ticket__event">
-                    Thrift &amp; Chill Pop-Up Market
-                  </p>
-                  <div class="tk-meter__label">
-                    <span>Terjual</span><strong>100 / 100</strong>
-                  </div>
-                  <div
-                    class="tk-meter"
-                    role="meter"
-                    aria-label="Kuota Fast Pass terjual"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="100"
-                  >
-                    <span style="width: 100%"></span>
-                  </div>
-                </div>
-                <div class="tk-ticket__stub">
-                  <span class="tk-price">Rp 75.000</span>
-                  <span class="tk-status">Habis</span>
-                </div>
-              </li>
-
-              <li class="tk-ticket">
-                <div class="tk-ticket__main">
-                  <p class="tk-ticket__name">
-                    <i class="tk-dot"></i>Early Bird
-                  </p>
-                  <p class="tk-ticket__event">Panggung Senja: Live Sessions</p>
-                  <div class="tk-meter__label">
-                    <span>Terjual</span><strong>86 / 120</strong>
-                  </div>
-                  <div
-                    class="tk-meter"
-                    role="meter"
-                    aria-label="Kuota Early Bird terjual"
-                    aria-valuemin="0"
-                    aria-valuemax="120"
-                    aria-valuenow="86"
-                  >
-                    <span style="width: 72%"></span>
-                  </div>
-                </div>
-                <div class="tk-ticket__stub">
-                  <span class="tk-price">Rp 50.000</span>
-                  <span class="tk-status">Tersedia</span>
-                </div>
-              </li>
-
-              <li class="tk-ticket tk-ticket--gold">
-                <div class="tk-ticket__main">
-                  <p class="tk-ticket__name"><i class="tk-dot"></i>Presale</p>
-                  <p class="tk-ticket__event">Panggung Senja: Live Sessions</p>
-                  <div class="tk-meter__label">
-                    <span>Terjual</span><strong>70 / 130</strong>
-                  </div>
-                  <div
-                    class="tk-meter"
-                    role="meter"
-                    aria-label="Kuota Presale terjual"
-                    aria-valuemin="0"
-                    aria-valuemax="130"
-                    aria-valuenow="70"
-                  >
-                    <span style="width: 54%"></span>
-                  </div>
-                </div>
-                <div class="tk-ticket__stub">
-                  <span class="tk-price">Rp 85.000</span>
-                  <span class="tk-status">Tersedia</span>
-                </div>
-              </li>
-            </ul>
+            <ul class="tk-list" id="ticket-category-list" aria-live="polite"></ul>
           </section>
 
-          <!-- RINGKASAN KUOTA -->
           <aside class="tk-panel tk-summary" aria-labelledby="sum-title">
             <h2 id="sum-title">Ringkasan kuota</h2>
             <p class="tk-muted">Penjualan tiket dari semua event.</p>
-
             <dl class="tk-stats">
-              <div class="tk-stat">
-                <dt>Total kapasitas</dt>
-                <dd>850</dd>
-              </div>
-              <div class="tk-stat">
-                <dt>Tiket terjual</dt>
-                <dd>436</dd>
-              </div>
+              <div class="tk-stat"><dt>Total kapasitas</dt><dd id="total-capacity">0</dd></div>
+              <div class="tk-stat"><dt>Tiket terjual</dt><dd id="total-sold">0</dd></div>
             </dl>
-
-            <div
-              class="tk-meter"
-              role="meter"
-              aria-label="Kapasitas terjual"
-              aria-valuemin="0"
-              aria-valuemax="850"
-              aria-valuenow="436"
-            >
-              <span style="width: 51%"></span>
+            <div class="tk-meter" id="summary-meter" role="meter" aria-label="Kapasitas terjual" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+              <span></span>
             </div>
-            <p class="tk-muted">51% kapasitas telah terjual.</p>
-
-            <button type="button" class="tk-btn tk-btn--block">
-              + Tambah kategori
-            </button>
+            <p class="tk-muted" id="summary-note">Belum ada kapasitas tiket.</p>
+            <button type="button" class="tk-btn tk-btn--block" data-add-category>+ Tambah kategori</button>
           </aside>
         </div>
       </main>
     </div>
     <div id="app-footer"></div>
+
     <script src="js/storage.js"></script>
     <script src="js/seed.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/layout.js"></script>
     <script src="js/auth.js"></script>
-    <script>
-      Auth.guard("admin");
-    </script>
+    <script>Auth.guard("admin");</script>
     <script src="js/admin-layout.js"></script>
     <script src="js/events.js"></script>
     <script src="js/tickets.js"></script>
-
-    <script>
-      const eventList = document.querySelector('.tk-select');
-      const events = DB.get('events').filter((event) => event.status === 'published');
-      function option() {
-        return events.map((e) => 
-      `<option>${e.nama}</option>`
-      )
-      }
-      eventList.innerHTML = option()
-    </script>
+    <script src="js/admin-tiket.js"></script>
   </body>
 </html>
