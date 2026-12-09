@@ -1,4 +1,4 @@
-/* admin-layout.js - sidebar admin (Dashboard, Event, Kategori tiket, Pesanan, Check-in).
+/* admin-layout.js - SIDEBAR admin (Dashboard, Event, Kategori tiket, Pesanan, Check-in).
    Dipakai bersama semua halaman admin; menu aktif mengikuti nama file halaman. */
    const AdminLayout = {
     ITEMS: [
