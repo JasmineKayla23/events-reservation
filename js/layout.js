@@ -2,16 +2,15 @@
 const APP_NAME = "Panggung";
 
 function buildNav(user, page) {
-  const items = [
-    { href: "index.html", label: "Beranda" },
-    { href: "my-tickets.html", label: "Tiket saya" },
-  ];
+  const items = [{ href: "index.html", label: "Beranda" }];
   // jika admin yang login , tampilkan admin dan check in
   if (user && user.role === "admin") {
     items.push(
       { href: "admin.html", label: "Admin" },
       { href: "checkin.html", label: "Check-in" },
     );
+  } else if (user && user.role === "visitor") {
+    items.push({ href: "my-tickets.html", label: "Tiket saya" });
   }
   const link = (i, extra = "") =>
     `<a class="nav__link${extra}" href="${i.href}"${i.href === page ? ' aria-current="page"' : ""}>${i.label}</a>`;

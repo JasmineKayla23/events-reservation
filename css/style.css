@@ -38,7 +38,7 @@ html {
 }
 body {
   margin: 0;
-  scroll-behavior: smooth;
+  scroll-behavior: smooth  !important;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
@@ -260,6 +260,41 @@ img {
     padding: var(--s-2) var(--s-4);
   }
 }
+
+/* dynamic filter badge */
+ .category-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .category-filters button {
+        border: 1px solid #d6d6d6;
+        background: #fff;
+        color: #333;
+        cursor: pointer;
+        font: inherit;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .category-filters button:hover {
+        border-color: #222;
+      }
+
+      .category-filters button.is-active {
+        background: #2b4eff;
+        border-color: #333;
+        color: #fff;
+      }
+
+      .category-filters button:focus-visible {
+        outline: 3px solid #f2a900;
+        outline-offset: 3px;
+      } 
 
 /* ===== Footer ===== */
 .site-footer {
